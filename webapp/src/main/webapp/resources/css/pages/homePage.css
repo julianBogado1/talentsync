@@ -1,0 +1,112 @@
+.caja {
+    display: flex;
+    align-content: center;
+    margin: auto;
+}
+.topbar{
+    display:flex;
+    background-color: var(--color-bg-primary);
+    padding: 1em;
+    align-items: center;
+}
+.topbar-brand{
+    font-weight: bold;
+    font-size: var(--font-size-lg);;
+    padding: 1em;
+}
+.homepage-content{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: auto;
+}
+
+.homepage-banner{
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    height: 100vh;
+    width: 100%;
+    margin: 1%;
+    flex:2;
+    max-height: 60%;
+    margin-top: 2rem;
+}
+.homepage-img{
+    border-radius: 1rem;
+}
+.card-container {
+    display: flex;
+    flex:1;
+    gap: 1.5rem;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.card {
+    background-color: #1F2937;
+    color: white;
+    padding: 1.5rem;
+    width: 10rem;
+    height: 10rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background-color: #374151;
+}
+
+.card svg {
+    margin-bottom: 1rem;
+    width: 2rem;
+    height: 2rem;
+}
+
+.card-title {
+    font-size: var(--font-size-md);
+    text-align: center;
+}
+.upcoming-events-title{
+    font-size: var(--font-size-xl);
+    margin-top: 2rem;
+    font-family:"Trebuchet MS", Arial, Helvetica, sans-serif;
+    color: white;
+}
+
+.circle-logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #1F2937;
+    color: white;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin: 10px;
+}
+
+.circle-logout-btn:hover {
+    background-color: #374151;
+    transform: scale(1.1);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+}
+
+.circle-logout-btn i {
+    font-size: var(--font-size-xl);
+    color: white;
+}

@@ -1,0 +1,282 @@
+.card-container {
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-primary);
+    transition: transform var(--transition-speed-normal) var(--transition-ease), background-color
+    var(--transition-speed-normal) var(--transition-ease), border-color var(--transition-speed-normal)
+    var(--transition-ease);
+    height: 7rem;
+}
+
+.card-container:hover {
+    background-color: var(--color-bg-tertiary);
+    border-color: var(--color-border-bright);
+    transform: translateY(-2px);
+    box-shadow: var(--box-shadow);
+}
+
+.user-card {
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.user-info-icon {
+    margin-bottom: 1rem;
+}
+.info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--space-xs);
+}
+
+.info-text {
+    margin-left: var(--space-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-primary);
+    font-weight: 500;
+}
+
+.user-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-sm);
+}
+
+.user-img-wrapper {
+    width: 60px;
+    flex-shrink: 0;
+}
+
+.user-card-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0; /* Allows text truncation */
+}
+
+.user-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    overflow-y: auto;
+    max-height: 500px;
+    padding: var(--space-sm);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-img-container {
+    max-height: 60px;
+    max-width: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--color-border-secondary);
+    transition: border-color var(--transition-speed-normal) var(--transition-ease);
+}
+
+.card-container:hover .user-img-container {
+    border-color: var(--color-border-bright);
+}
+
+.user-img {
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* User information styling */
+.user-name {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-xs);
+    line-height: 1.2;
+}
+
+.user-title {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-xs);
+    font-weight: 500;
+}
+
+.user-email {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-tertiary);
+    margin-bottom: var(--space-xs);
+}
+
+.user-status {
+    font-size: var(--font-size-xxs);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-top: var(--space-xs);
+}
+
+.user-status.active {
+    background-color: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.user-status.inactive {
+    background-color: rgba(156, 163, 175, 0.1);
+    color: var(--color-text-muted);
+    border: 1px solid rgba(156, 163, 175, 0.2);
+}
+
+.user-status.pending {
+    background-color: rgba(251, 191, 36, 0.1);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+/* Status indicator dot */
+.user-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* Custom scrollbar */
+.user-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.user-list::-webkit-scrollbar-track {
+    background: var(--color-bg-quartiary);
+}
+
+.user-list::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-secondary);
+    border-radius: 3px;
+}
+
+.user-list::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-border-bright);
+}
+
+/* Responsive layout */
+@media (min-width: 768px) {
+    main {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: var(--space-xl);
+    }
+}
+
+@media (max-width: 768px) {
+    .user-card {
+        padding: var(--space-sm);
+    }
+
+    .user-img-wrapper {
+        width: 48px;
+    }
+
+    .user-img-container {
+        max-height: 48px;
+        max-width: 48px;
+    }
+
+    .user-list {
+        gap: var(--space-sm);
+        padding: var(--space-xs);
+    }
+
+    .info-text {
+        font-size: var(--font-size-xs);
+    }
+}
+
+/* Loading state for user cards */
+.user-card.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.user-card.loading::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Focus states for accessibility */
+.card-container:focus-within {
+    outline: 2px solid var(--color-accent-blue);
+    outline-offset: 2px;
+}
+
+/* Action buttons that appear on hover */
+.user-actions {
+    display: flex;
+    gap: var(--space-xs);
+    opacity: 0;
+    transition: opacity var(--transition-speed-normal) var(--transition-ease);
+    margin-top: auto;
+}
+
+.card-container:hover .user-actions {
+    opacity: 1;
+}
+
+.user-action-btn {
+    padding: var(--space-xs);
+    border: 1px solid var(--color-border-secondary);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-speed-fast) var(--transition-ease);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-xs);
+}
+
+.user-action-btn:hover {
+    background-color: var(--color-text-primary);
+    color: var(--color-bg-primary);
+    border-color: var(--color-text-primary);
+    transform: translateY(-1px);
+}
+
+.user-action-btn svg {
+    width: 12px;
+    height: 12px;
+}

@@ -1,0 +1,179 @@
+.birthday-card {
+    grid-column: span 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-height: 15rem;
+}
+
+.birthday-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: var(--color-bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.birthday-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+.birthday-name {
+    font-size: var(--font-size-md);
+    margin-bottom: 5px;
+}
+
+.birthday-date {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: 15px;
+}
+
+.birthday-countdown {
+    font-size: var(--font-size-xs);
+    background-color: var(--color-bg-tertiary);
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+.birthday-img {
+    width: 5rem;
+    height: 5rem;
+    object-fit: cover;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-bottom:0.5rem;
+}
+
+.card-action {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-tertiary);
+    background-color: var(--color-bg-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: var(--space-md);
+}
+
+.birthday-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.birthday-modal-content {
+    background-color: var(--color-bg-primary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    width: 90%;
+    max-width: 30rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: var(--box-shadow);
+}
+
+.close-modal {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: color var(--transition-speed-fast) var(--transition-ease);
+}
+
+.close-modal:hover {
+    color: var(--color-text-primary);
+}
+
+.modal-title {
+    margin-bottom: var(--space-lg);
+    font-size: var(--font-size-lg);
+    color: var(--color-text-primary);
+}
+
+/* Carousel Styles */
+.birthday-carousel {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-md);
+}
+
+.carousel-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.carousel-slide {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.carousel-arrow {
+    background: none;
+    border: none;
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    padding: var(--space-xs);
+    transition: color var(--transition-speed-fast) var(--transition-ease);
+}
+
+.carousel-arrow:hover {
+    color: var(--color-text-primary);
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-md);
+}
+
+.dot {
+    height: 0.5rem;
+    width: 0.5rem;
+    margin: 0 var(--space-xs);
+    background-color: var(--color-border-primary);
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color var(--transition-speed-fast) var(--transition-ease);
+}
+
+.dot.active {
+    background-color: var(--color-text-secondary);
+}
+
+.dot:hover {
+    background-color: var(--color-text-primary);
+}

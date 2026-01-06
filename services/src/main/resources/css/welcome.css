@@ -1,0 +1,4 @@
+.welcome-title-container {
+    display: flex;
+    align-content: space-between;
+}

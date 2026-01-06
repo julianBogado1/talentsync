@@ -1,0 +1,96 @@
+/* Team Participants List Component */
+.team-participants-section {
+    padding: 0;
+    background-color: transparent;
+    box-shadow: none;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.team-participants-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    overflow-y: auto;
+    max-height: 400px;
+    margin: calc(var(--space-sm) * -1);
+}
+
+/* Empty State */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--space-2xl);
+    height: 100%;
+    gap: var(--space-lg);
+}
+
+.empty-state-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--color-bg-quartiary);
+}
+
+.empty-state-icon svg {
+    color: var(--color-text-muted);
+}
+
+.empty-state-text {
+    font-size: var(--font-size-md);
+    font-weight: 400;
+    color: var(--color-text-secondary);
+    margin: 0;
+    max-width: 240px;
+    line-height: 1.5;
+}
+
+.empty-state-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    background-color: transparent;
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-secondary);
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    text-decoration: none;
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+}
+
+.empty-state-button:hover {
+    background-color: var(--color-bg-quartiary);
+    border-color: var(--color-border-bright);
+}
+
+.empty-state-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Custom Scrollbar */
+.team-participants-list-container::-webkit-scrollbar {
+    width: 4px;
+}
+
+.team-participants-list-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.team-participants-list-container::-webkit-scrollbar-thumb {
+    background: var(--color-border-secondary);
+    border-radius: 2px;
+}
+
+.team-participants-list-container::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-muted);
+}

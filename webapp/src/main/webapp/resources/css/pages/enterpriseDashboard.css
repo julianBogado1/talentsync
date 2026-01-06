@@ -1,0 +1,255 @@
+/* Enterprise Dashboard Specific Styles */
+
+/* Enterprise Information Card */
+.enterprise-info-card {
+    grid-column: span 1;
+    grid-row: span 2;
+}
+
+.enterprise-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.enterprise-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.info-label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-value {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-primary);
+    line-height: 1.5;
+}
+
+.enterprise-image {
+    margin-top: var(--space-md);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border-secondary);
+}
+
+.enterprise-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: transform var(--transition-speed-normal) var(--transition-ease);
+}
+
+.enterprise-image img:hover {
+    transform: scale(1.02);
+}
+
+/* Employees Card */
+.employees-card {
+    grid-column: span 1;
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+}
+
+.employees-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.pagination-container {
+    margin-top: auto;
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border-secondary);
+}
+
+/* Teams Card */
+.teams-card {
+    grid-column: span 1;
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+}
+
+.teams-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.teams-placeholder {
+    text-align: center;
+    padding: var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.placeholder-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-bg-tertiary);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border-secondary);
+    margin-bottom: 5rem;
+}
+
+.placeholder-svg {
+    width: 32px;
+    height: 32px;
+    color: var(--color-text-secondary);
+}
+
+.placeholder-text {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    max-width: 200px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.teams-create-btn {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-secondary);
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    position: relative;
+    overflow: hidden;
+}
+
+.teams-create-btn:hover {
+    background-color: var(--color-text-primary);
+    color: var(--color-bg-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--box-shadow);
+}
+
+.teams-create-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.teams-create-btn .icon {
+    width: 16px;
+    height: 16px;
+    transition: transform var(--transition-speed-normal) var(--transition-ease);
+}
+
+.teams-create-btn:hover .icon {
+    transform: translateX(2px);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .enterprise-info-card {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+
+    .employees-card,
+    .teams-card {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .enterprise-info-card,
+    .employees-card,
+    .teams-card {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    .enterprise-details {
+        gap: var(--space-sm);
+    }
+
+    .teams-placeholder {
+        padding: var(--space-lg);
+        gap: var(--space-md);
+    }
+
+    .placeholder-text {
+        font-size: var(--font-size-xs);
+    }
+}
+
+/* Custom scrollbar for employees content */
+.employees-content ::-webkit-scrollbar {
+    width: 6px;
+}
+
+.employees-content ::-webkit-scrollbar-track {
+    background: var(--color-bg-quartiary);
+}
+
+.employees-content ::-webkit-scrollbar-thumb {
+    background: var(--color-border-secondary);
+    border-radius: 3px;
+}
+
+/* Animation for the create button */
+.teams-create-btn::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: var(--color-text-muted);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+}
+
+.teams-create-btn:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+    }
+    20% {
+        transform: scale(25, 25);
+        opacity: 0.3;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(40, 40);
+    }
+}

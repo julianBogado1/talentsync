@@ -1,0 +1,103 @@
+.teams-section {
+    padding: 0.2rem;
+    background-color: transparent;
+    box-shadow: none;
+    height: 100%;
+    width:100%;
+    gap: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.teams-list-container {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    gap: 1rem;
+    margin: calc(var(--space-sm) * -1);
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--space-2xl);
+    height: 100%;
+    gap: var(--space-lg);
+}
+
+.empty-state-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--color-bg-quartiary);
+}
+
+.empty-state-icon svg {
+    color: var(--color-text-muted);
+}
+
+.empty-state-text {
+    font-size: var(--font-size-md);
+    font-weight: 400;
+    color: var(--color-text-secondary);
+    margin: 0;
+    max-width: 240px;
+    line-height: 1.5;
+}
+
+.empty-state-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    background-color: transparent;
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-secondary);
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    text-decoration: none;
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+}
+
+.empty-state-button:hover {
+    background-color: var(--color-bg-quartiary);
+    border-color: var(--color-border-bright);
+}
+
+.empty-state-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+.teams-list-container::-webkit-scrollbar {
+    width: 4px;
+}
+
+.teams-list-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.teams-list-container::-webkit-scrollbar-thumb {
+    background: var(--color-border-secondary);
+    border-radius: 2px;
+}
+
+.teams-list-container::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-muted);
+}
+
+.card .teams-section {
+    height: 100%;
+}
+
+.teams-content .teams-list-container {
+    flex: 1;
+    overflow-y: auto;
+}

@@ -1,0 +1,216 @@
+.team-card {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+    position: relative;
+}
+
+/* Team Card Content */
+.team-card-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: var(--space-xs);
+}
+
+.team-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-sm);
+}
+
+.team-card-title {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.team-name {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin: 0 0 var(--space-xs) 0;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.team-member-count {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin: 0;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.team-icon-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.team-icon {
+    width: 48px;
+    height: 48px;
+    background-color: var(--color-bg-quartiary);
+    border: 2px solid var(--color-border-secondary);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+}
+
+
+.team-icon svg {
+    color: var(--color-text-secondary);
+    transition: color var(--transition-speed-normal) var(--transition-ease);
+}
+
+.team-status-indicator {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--color-bg-secondary);
+    transition: border-color var(--transition-speed-normal) var(--transition-ease);
+}
+
+
+
+.team-status-indicator.active {
+    background-color: var(--color-accent-grey);
+}
+
+.team-status-indicator.inactive {
+    background-color: var(--color-text-muted);
+}
+
+.team-card-team-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-bottom: 1rem;
+}
+
+.team-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+}
+
+.team-team-info-icon {
+    color: var(--color-text-tertiary);
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: color var(--transition-speed-normal) var(--transition-ease);
+}
+
+
+
+.team-info-text {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-primary);
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.4;
+    flex: 1;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+}
+
+.card-container.team-container {
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-secondary);
+    transition: transform var(--transition-speed-normal) var(--transition-ease), background-color
+    var(--transition-speed-normal) var(--transition-ease), border-color var(--transition-speed-normal)
+    var(--transition-ease);
+    height: 7rem;
+}
+
+
+
+.team-card:focus {
+    outline: 2px solid var(--color-accent-grey);
+    outline-offset: 2px;
+}
+
+.team-card.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.team-card.loading .team-name,
+.team-card.loading .team-info-text {
+    background: linear-gradient(
+            90deg,
+            var(--color-bg-tertiary) 25%,
+            var(--color-bg-quartiary) 50%,
+            var(--color-bg-tertiary) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    color: transparent;
+    border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .team-card {
+        padding: var(--space-sm);
+    }
+
+    .team-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .team-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .team-name {
+        font-size: var(--font-size-sm);
+    }
+
+    .team-member-count {
+        font-size: var(--font-size-xs);
+    }
+
+    .team-info-text {
+        font-size: var(--font-size-xs);
+        -webkit-line-clamp: 1;
+    }
+
+    .team-status-indicator {
+        width: 10px;
+        height: 10px;
+    }
+}

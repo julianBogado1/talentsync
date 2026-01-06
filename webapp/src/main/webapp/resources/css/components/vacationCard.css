@@ -1,0 +1,102 @@
+.card {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.2rem;
+    transition: all 0.3s ease;
+    height: 95%;
+    width: 100%;
+}
+
+.card-header {
+    padding: 20px;
+    border-bottom: var(--color-border-primary);
+}
+
+.card-title {
+    font-size: var(--font-size-lg);
+    font-weight: 400;
+    letter-spacing: -0.3px;
+    color: var(--color-text-primary);
+}
+
+.vacation-list {
+    padding: 0;
+}
+
+.vacation-item {
+    display: flex;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--color-bg-quartiary);
+    transition: background-color 0.2s ease;
+    background-color: var(--color-bg-primary);
+    gap: 0.2rem;
+}
+
+.vacation-item:last-child {
+    border-bottom: none;
+}
+
+.vacation-item:hover {
+    background-color: var(--color-bg-tertiary);
+}
+
+.vacation-dates-date {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 80px;
+    margin-right: 15px;
+}
+
+.event-day {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-text-primary);
+}
+
+.vacation-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.event-info {
+    font-size: var(--font-size-sm);
+    color:  var(--color-text-secondary);
+}
+
+.event-info span {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.empty-state {
+    padding: 30px 20px;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+.vacation-days {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 60px;
+    padding: 8px;
+    border-right: var(--color-bg-tertiary);
+    margin-right: 15px;
+}
+.days-number {
+    font-size: var(--font-size-mdp);
+    font-weight: 500;
+}
+
+.days-word {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+}

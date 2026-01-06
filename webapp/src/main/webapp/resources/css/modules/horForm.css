@@ -1,0 +1,97 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+}
+
+.form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.form-label-text {
+    font-size: var(--font-size-md);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group select,
+.form-select {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    border: 0.0625rem solid var(--color-border-secondary);
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    font-size: var(--font-size-md);
+    width: 100%;
+    transition: all 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--color-border-primary);
+    box-shadow: 0 0 0 0.125rem var(--color-bg-secondary);
+}
+
+.form-group input:hover,
+.form-group select:hover {
+    border-color: var(--color-border-secondary);
+}
+
+.form-input-error {
+    border-color: var(--color-error) !important;
+}
+
+
+.global-error {
+    margin-bottom: 1rem;
+}
+
+/* Always keep form fields in a row */
+.form-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.form-fields {
+    flex: 1;
+    min-width: 45%;
+}
+
+/* Make the button full width and centered */
+.button-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.button {
+    min-width: 150px;
+    padding: 0.75rem 1.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+    .form-group {
+        flex-direction: column;
+    }
+
+    .form-fields {
+        width: 100%;
+    }
+}

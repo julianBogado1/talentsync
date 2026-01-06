@@ -1,0 +1,270 @@
+.stats-trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    background-color: var(--color-bg-primary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg) var(--space-xl);
+    margin: 0 var(--space-xl) var(--space-lg) var(--space-xl);
+    cursor: pointer;
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+    text-decoration: none;
+    color: var(--color-text-primary);
+}
+
+.stats-trigger:hover {
+    background-color: var(--color-bg-hover);
+    border-color: var(--color-border-bright);
+    transform: translateY(-2px);
+}
+
+.question-icon {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--color-text-primary);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-xl);
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.trigger-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.trigger-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.trigger-subtitle {
+    font-size: var(--font-size-md);
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+.trigger-cta {
+    font-size: var(--font-size-sm);
+    color: var(--color-accent-grey);
+    font-weight: 500;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+    padding: var(--space-md);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(0.9) translateY(20px);
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+}
+
+.modal-overlay.active .modal {
+    transform: scale(1) translateY(0);
+}
+
+.modal-header {
+    padding: var(--space-xl);
+    border-bottom: 1px solid var(--color-border-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-title {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.close-button {
+    background: none;
+    border: none;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xl);
+    cursor: pointer;
+    padding: var(--space-sm);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-speed-fast) var(--transition-ease);
+}
+
+.close-button:hover {
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-hover);
+}
+
+.modal-content {
+    padding: var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+}
+
+/* Chart Containers */
+.chart-container {
+    background-color: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border-secondary);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+}
+
+.chart-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    margin-bottom: var(--space-lg);
+    color: var(--color-text-primary);
+    text-align: center;
+}
+
+/* Bar Chart */
+.bar-chart {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    height: 200px;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+.bar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    gap: var(--space-sm);
+}
+
+.bar {
+    width: 100%;
+    background: linear-gradient(to top, var(--color-accent-dark-blue), var(--color-accent-blue));
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    min-height: 4px;
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+    position: relative;
+    cursor: pointer;
+}
+
+.bar:hover {
+    filter: brightness(1.2);
+}
+
+.bar-value {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+.bar-label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Most Reserved Rooms */
+.rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: var(--space-md);
+}
+
+.room-day {
+    background-color: var(--color-bg-quartiary);
+    border: 1px solid var(--color-border-secondary);
+    border-radius: var(--radius-sm);
+    padding: var(--space-md);
+    text-align: center;
+    transition: all var(--transition-speed-fast) var(--transition-ease);
+}
+
+.room-day:hover {
+    background-color: var(--color-bg-active);
+    border-color: var(--color-border-bright);
+}
+
+.room-day-label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-xs);
+    font-weight: 500;
+}
+
+.room-name {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-primary);
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.room-building {
+    font-size: var(--font-size-xxs);
+    color: var(--color-text-tertiary);
+    margin-top: var(--space-xs);
+}
+
+@media (max-width: 768px) {
+    .stats-trigger {
+        flex-direction: column;
+        text-align: center;
+        padding: var(--space-lg);
+    }
+
+    .trigger-text {
+        align-items: center;
+    }
+
+    .modal {
+        margin: var(--space-sm);
+        max-height: 95vh;
+    }
+
+    .modal-header,
+    .modal-content {
+        padding: var(--space-lg);
+    }
+
+    .bar-chart {
+        height: 150px;
+    }
+
+    .rooms-grid {
+        grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+        gap: var(--space-sm);
+    }
+}

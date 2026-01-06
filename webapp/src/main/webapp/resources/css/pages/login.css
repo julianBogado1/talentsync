@@ -1,0 +1,149 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", "Trebuchet MS", Arial, Helvetica, sans-serif;
+}
+
+.body {
+    height: 100vh;
+    overflow: hidden;
+    background-color: var(--color-form);
+    color: var(--color-text-primary);
+}
+
+/* Login Container */
+.login-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    background-color:  var(--color-form);
+}
+
+/* Left Side - Login Form */
+.login-left {
+    flex: 1;
+    background-color:  var(--color-form);
+    color:  var(--color-form);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-content {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 20rem;
+    margin-bottom: 4rem;
+
+}
+
+.logo-container {
+    margin-bottom: 2rem;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.login-title {
+    font-size:var(--font-size-xxl);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    color :var(--color-text-primary);
+}
+
+.login-subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-tertiary);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* Form Styles */
+.login-form-container {
+    width: 100%;
+}
+
+.login-form {
+    width: 100%;
+}
+
+/* Checkbox Styling */
+.remember-me {
+    display: flex;
+    align-items: center;
+}
+
+.login-button:hover {
+    background-color: var(--color-border-bright);
+}
+
+.login-button:active {
+    transform: translateY(1px);
+}
+
+
+.register-link {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: var(--font-size-sm);
+}
+
+.register-link p {
+    color: var(--color-text-tertiary);
+}
+
+.register-link a {
+    color: var(--color-text-primary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-text-primary);
+    padding-bottom: 1px;
+    transition: opacity 0.2s ease;
+}
+
+.register-link a:hover {
+    opacity: 0.8;
+}
+
+.login-right {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.team-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .login-container {
+        flex-direction: column;
+    }
+
+    .login-left {
+        flex: none;
+        height: 100%;
+        padding: 2rem 1rem;
+    }
+
+    .login-right {
+        display: none;
+    }
+
+    .login-content {
+        max-width: 100%;
+    }
+}

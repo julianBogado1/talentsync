@@ -1,0 +1,176 @@
+.evaluation-grid {
+    grid-template-columns: 350px 1fr;
+    grid-template-rows: auto 1fr;
+    gap: var(--space-lg);
+}
+
+.management-card {
+    grid-row: 1;
+    grid-column: 1;
+}
+
+.statistics-card {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.evaluations-card {
+    grid-column: span 3;
+    grid-row: 2;
+}
+
+.management-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.action-button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    border-radius: var(--border-radius-md);
+    text-decoration: none;
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+    border: 1px solid var(--color-border-primary);
+}
+
+.action-button.primary {
+    background: var(--color-accent-grey);
+    color: white;
+    border-color: transparent;
+    min-height: 8rem;
+}
+
+.action-button.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+}
+
+.action-button.secondary {
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    min-height: 8rem;
+}
+
+.action-button.secondary:hover {
+    background-color: var(--color-bg-hover);
+    border-color: var(--color-border-secondary);
+}
+
+.action-icon {
+    width: 24px;
+    height: 24px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    flex-shrink: 0;
+}
+
+.request-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M12 19l9 2-9-18-9 18 9-2zm0 0v-8'/%3E%3C/svg%3E");
+}
+
+.cancel-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23f0e6e6'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 18L18 6M6 6l12 12'/%3E%3C/svg%3E");
+}
+
+.action-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.action-title {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+}
+
+.action-description {
+    font-size: var(--font-size-xs);
+    opacity: 0.8;
+}
+
+.status-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background-color: var(--color-bg-tertiary);
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--color-border-primary);
+    max-height: 5rem;
+}
+
+.status-icon {
+    width: 24px;
+    height: 24px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2300ff88'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    flex-shrink: 0;
+}
+
+.status-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.status-title {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.status-description {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+}
+
+@media (max-width: 1200px) {
+    .evaluation-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+    }
+
+    .management-card {
+        grid-row: 1;
+        grid-column: 1;
+    }
+
+    .statistics-card {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .evaluations-card {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .management-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .action-button {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .status-info {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .management-actions {
+        flex-direction: column;
+    }
+
+    .action-button {
+        flex: none;
+    }
+}

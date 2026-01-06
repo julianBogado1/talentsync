@@ -1,0 +1,111 @@
+.booking-container {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    font-size: var(--font-size-md);
+    border-radius: 1.25rem;
+    height: 100vh;
+    width: 100%;
+}
+
+.header {
+    padding: 1.2rem;
+    border-bottom: 0.0625rem solid var(--color-border-primary);
+}
+
+.title {
+    padding: 0.5rem;
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+}
+
+.subtitle {
+    font-size: var(--font-size-xl);
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+.row-container {
+    flex: 1;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding: 1.25rem;
+}
+
+.column-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--color-bg-secondary);
+    border-radius: 0.75rem;
+    min-width: 18rem;
+}
+
+.card-title {
+    font-size: var(--font-size-mdp);
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.table-card-empty {
+    background: var(--color-bg-tertiary);
+    border-radius: 0.5rem;
+    padding: 2rem;
+    text-align: center;
+    width: 100%;
+}
+
+.button-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+.calendar-container {
+    width: 95%;
+    height: 95%;
+    overflow-x: auto;
+    align-items: center;
+    overflow-y: hidden;
+    flex-direction: column;
+    display: flex;
+    justify-content: center;
+}
+.vacations-container{
+    width: 100%;
+    height: 100%;
+}
+
+.time-off-separator {
+    height: 1px;
+    background-color: var(--color-text-tertiary);
+    margin: 1rem;
+}
+
+@media (max-width: 64rem) {
+    .row-container {
+        flex-direction: column;
+    }
+
+    .column-container {
+        width: 100%;
+    }
+}
+
+@media (max-width: 36rem) { /* 576px */
+    .title {
+        font-size: var(--font-size-lg);
+    }
+
+    .subtitle {
+        font-size: var(--font-size-mdp);
+    }
+
+    .column-container {
+        padding: 1rem;
+    }
+}

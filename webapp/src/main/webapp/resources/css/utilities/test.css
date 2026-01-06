@@ -1,0 +1,7 @@
+.parent-container {
+    display: flex;
+    justify-content: center; /* Centers items horizontally */
+    align-items: center;     /* Centers items vertically */
+    height: 100vh;           /* Sets the container height to 100% of the viewport height */
+    margin: auto;
+}

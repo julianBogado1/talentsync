@@ -1,0 +1,120 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", "Trebuchet MS", Arial, Helvetica, sans-serif;
+}
+
+.body {
+    height: 100vh;
+    overflow: hidden;
+    background-color: var(--color-form);
+    color: var(--color-text-primary);
+}
+
+.enterprisecreate-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    background-color:  var(--color-form);
+}
+
+/* Left Side - Login Form */
+.enterprisecreate-left {
+    flex: 1;
+    background-color:  var(--color-form);
+    color:  var(--color-form);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.enterprisecreate-content {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 20rem;
+    margin-bottom: 4rem;
+
+}
+
+.logo-container {
+    margin-bottom: 2rem;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.enterprisecreate-title {
+    font-size:var(--font-size-xxl);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    color :var(--color-text-primary);
+}
+
+.enterprisecreate-subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-tertiary);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* Form Styles */
+.enterprisecreate-container {
+    width: 100%;
+}
+
+.enterprisecreate-form {
+    width: 100%;
+}
+
+.enterprisecreate-button:hover {
+    background-color: var(--color-border-bright);
+}
+
+.enterprisecreate-button:active {
+    transform: translateY(1px);
+}
+
+
+.enterprisecreate-right {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.team-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .enterprisecreate-container {
+        flex-direction: column;
+    }
+
+    .enterprisecreate-left {
+        flex: none;
+        height: 100%;
+        padding: 2rem 1rem;
+    }
+
+    .enterprisecreate-right {
+        display: none;
+    }
+
+    .enterprisecreate-content {
+        max-width: 100%;
+    }
+}

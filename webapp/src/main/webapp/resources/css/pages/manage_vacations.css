@@ -1,0 +1,200 @@
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 1fr;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+    min-height: calc(100vh - 200px);
+}
+
+.vacation-users-card,
+.vacation-requests-card,
+.vacation-future-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 500px;
+}
+
+.vacation-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.vacation-table-container {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: var(--space-md);
+}
+
+.vacation-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+}
+
+.vacation-table thead tr {
+    border-bottom: 1px solid var(--color-border-secondary);
+    background-color: var(--color-bg-tertiary);
+}
+
+.vacation-table th {
+    padding: var(--space-sm);
+    text-align: left;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.vacation-table td {
+    padding: var(--space-sm);
+    border-bottom: 1px solid var(--color-bg-quartiary);
+    color: var(--color-text-primary);
+    vertical-align: middle;
+}
+
+.vacation-table tbody tr {
+    transition: background-color var(--transition-speed-fast) var(--transition-ease);
+}
+
+.vacation-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.vacation-actions {
+    display: flex;
+    gap: var(--space-xs);
+    justify-content: center;
+}
+
+.action-form {
+    display: inline-block;
+}
+
+.action-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.vacation-empty-state {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-xl);
+}
+
+.empty-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.empty-image {
+    width: 120px;
+    height: auto;
+    opacity: 0.5;
+    border-radius: var(--radius-md);
+}
+
+.empty-text {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    margin: 0;
+    max-width: 200px;
+    line-height: 1.5;
+}
+
+.pagination-container {
+    margin-top: auto;
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border-secondary);
+}
+
+.vacation-table-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.vacation-table-container::-webkit-scrollbar-track {
+    background: var(--color-bg-quartiary);
+    border-radius: var(--radius-sm);
+}
+
+.vacation-table-container::-webkit-scrollbar-thumb {
+    background: var(--color-border-secondary);
+    border-radius: var(--radius-sm);
+}
+
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3, 1fr);
+        gap: var(--space-md);
+    }
+
+    .vacation-users-card,
+    .vacation-requests-card,
+    .vacation-future-card {
+        min-height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        padding: var(--space-md);
+        gap: var(--space-sm);
+    }
+
+    .vacation-table th,
+    .vacation-table td {
+        padding: var(--space-xs);
+        font-size: var(--font-size-xs);
+    }
+
+    .vacation-actions {
+        gap: var(--space-xxs);
+    }
+
+    .submit-button-accept,
+    .submit-button-deny {
+        width: 28px;
+        height: 28px;
+    }
+
+    .action-icon {
+        width: 14px;
+        height: 14px;
+    }
+
+    .empty-image {
+        width: 80px;
+    }
+}
+
+.vacation-table tbody tr.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.submit-button-accept:focus,
+.submit-button-deny:focus {
+    outline: 2px solid var(--color-accent-blue);
+    outline-offset: 2px;
+}
+
+@keyframes buttonPress {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+.submit-button-accept:active,
+.submit-button-deny:active {
+    animation: buttonPress 0.1s ease-in-out;
+}

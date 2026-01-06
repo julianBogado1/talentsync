@@ -1,0 +1,97 @@
+.search-controls {
+    background-color: var(--color-bg-primary);
+    border-bottom: 1px solid var(--color-border-primary);
+    padding: var(--space-xl) 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.search-controls-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-xl);
+}
+.search-form {
+    width: 100%;
+}
+
+.search-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr auto;
+    gap: var(--space-lg);
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.form-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.form-label svg {
+    color: var(--color-text-tertiary);
+}
+
+.form-select {
+    padding: var(--space-md);
+    border: 1px solid var(--color-border-secondary);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right var(--space-sm) center;
+    background-repeat: no-repeat;
+    background-size: 16px;
+    padding-right: var(--space-2xl);
+}
+
+.form-select:focus {
+    outline: none;
+    border-color: var(--color-accent-grey);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-select:hover {
+    border-color: var(--color-border-bright);
+}
+
+.form-input {
+    padding: var(--space-md);
+    border: 1px solid var(--color-border-secondary);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+    appearance: none;
+    background-repeat: no-repeat;
+    background-size: 16px;
+    padding-right: var(--space-2xl);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--color-accent-grey);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-input:hover {
+    border-color: var(--color-border-bright);
+}

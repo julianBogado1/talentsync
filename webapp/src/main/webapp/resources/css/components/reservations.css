@@ -1,0 +1,41 @@
+.reservations-card {
+    grid-column: 3;
+    grid-row: 2;
+    max-height: 15rem;
+}
+
+.reservation-list {
+    display: flex;
+    flex-direction: column;
+    max-height: 8rem;
+    overflow-y: auto;
+}
+
+.reservation-item {
+    padding: 10px;
+    border: var(--color-border-secondary);
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.reservation-item:hover {
+    background-color: var(--color-bg-tertiary);
+    border-color: var(--color-border-secondary);
+}
+
+.reservation-title {
+    font-size: var(--font-size-sm);
+    margin-bottom: 5px;
+}
+
+.reservation-time {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+}
+
+.empty-state{
+    padding: 5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

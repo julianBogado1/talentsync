@@ -1,0 +1,101 @@
+.events-card {
+    grid-column: span 2;
+    grid-row: span 2;
+    max-height: 13rem;
+}
+
+.event-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: scroll;
+    max-height: 8rem;
+}
+
+.event-item {
+    display: flex;
+    padding: 12px;
+    border: 1px solid var(--color-bg-active);
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.event-item:hover {
+    background-color: var(--color-bg-quartiary);
+    border-color: var(--color-border-secondary);
+}
+
+.event-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 60px;
+    padding: 8px;
+    border-right: var(--color-bg-tertiary);
+    margin-right: 15px;
+}
+
+.event-day {
+    font-size: var(--font-size-md);
+    font-weight: 500;
+}
+
+.event-month {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+}
+
+.event-details {
+    flex: 1;
+}
+
+.event-title {
+    font-size: var(--font-size-sm);
+    margin-bottom: 5px;
+}
+
+.event-info {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-tertiary);
+    display: flex;
+    gap: 10px;
+}
+.event-data-wrapper{
+    display: flex;
+    flex: 1;
+}
+.event-button-wrapper{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1;
+
+}
+
+/*Leave button*/
+.leave-button {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-secondary);
+    padding: 8px 16px;
+    font-size: var(--font-size-xs);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.leave-button:hover {
+    background-color: var(--color-accent-grey);
+    color: var(--color-bg-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.leave-button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}

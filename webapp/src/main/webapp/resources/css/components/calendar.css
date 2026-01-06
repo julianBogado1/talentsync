@@ -1,0 +1,74 @@
+.calendar {
+    width: 80%;
+    height: 80%;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.calendar-header button {
+    background: transparent;
+    border: none;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    font-size: var(--font-size-md);
+}
+
+.calendar-header button:hover {
+    background-color: var(--color-bg-secondary);
+    border-radius: 4px;
+}
+
+#currentMonth {
+    font-weight: 500;
+}
+
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+
+.day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    cursor: default;
+    font-size: var(--font-size-md);
+}
+
+.day.other-month {
+    color: var(--color-text-secondary);
+    opacity: 0.5;
+}
+
+.day.selected {
+    background-color:var(--color-accent-grey);
+    color:var(--color-text-primary);
+}
+
+.day.range {
+    background-color: var(--color-accent-grey);
+}
+
+.day.today {
+    border: 1px solid var(--color-accent-grey);
+}

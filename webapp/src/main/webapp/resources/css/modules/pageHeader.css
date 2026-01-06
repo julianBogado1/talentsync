@@ -1,0 +1,10 @@
+.header {
+    padding: 20px;
+    border-bottom: 1px solid var(--color-bg-active);
+}
+
+.page-title {
+    font-size: var(--font-size-lg);
+    font-weight: 400;
+    letter-spacing: -0.5px;
+}

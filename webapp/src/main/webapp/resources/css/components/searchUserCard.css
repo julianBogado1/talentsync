@@ -1,0 +1,410 @@
+/* User Profile Card - Streamlined Horizontal Layout */
+.user-profile-card {
+    width: 100%;
+    min-height: 100px;
+    min-width: 400px;
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: var(--space-sm);
+}
+
+.user-profile-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background-color: transparent;
+    transition: background-color var(--transition-speed-normal) var(--transition-ease);
+    border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+.user-profile-card:hover {
+    background-color: var(--color-bg-tertiary);
+    border-color: var(--color-border-bright);
+    box-shadow: var(--box-shadow);
+}
+
+.user-profile-card:hover::before {
+    background-color: var(--color-accent-grey);
+}
+
+/* Card Content Layout - Three Column Layout */
+.user-profile-card-content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    height: 100%;
+}
+
+/* User Avatar Section - Left Column */
+.user-avatar-section {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.user-profile-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-border-secondary);
+    background-color: var(--color-bg-quartiary);
+}
+
+.user-profile-avatar-placeholder {
+    width: 64px;
+    height: 64px;
+    background-color: var(--color-bg-quartiary);
+    border: 2px solid var(--color-border-secondary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-initial {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.user-status-indicator {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--color-bg-secondary);
+    transition: border-color var(--transition-speed-normal) var(--transition-ease);
+}
+
+.user-profile-card:hover .user-status-indicator {
+    border-color: var(--color-bg-tertiary);
+}
+
+.user-status-indicator.active {
+    background-color: var(--color-accent-grey);
+}
+
+.user-status-indicator.inactive {
+    background-color: var(--color-text-muted);
+}
+
+/* User Information Section - Center Column */
+.user-info-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    min-width: 0;
+}
+
+.user-profile-name {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.user-profile-role {
+    font-size: var(--font-size-md);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    margin: 0;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.user-profile-bio {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-primary);
+    line-height: 1.4;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.user-bio-empty {
+    color: var(--color-text-tertiary);
+    font-style: italic;
+}
+
+/* Email Action Section - Right Column */
+.email-action-section {
+    flex-shrink: 0;
+}
+
+.email-action-btn {
+    width: 48px;
+    height: 48px;
+    background-color: var(--color-bg-quartiary);
+    border: 1px solid var(--color-border-secondary);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+    position: relative;
+    overflow: hidden;
+}
+
+.email-action-btn:hover {
+    background-color: var(--color-accent-grey);
+    border-color: var(--color-accent-grey);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.email-action-btn:active {
+    transform: translateY(0);
+}
+
+.email-action-btn.copied {
+    background-color: var(--color-accent-grey);
+    border-color: var(--color-accent-grey);
+}
+
+.email-icon {
+    color: var(--color-text-secondary);
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+}
+
+.email-action-btn:hover .email-icon {
+    color: var(--color-bg-primary);
+    transform: scale(1.1);
+}
+
+.email-action-btn.copied .email-icon {
+    color: white;
+}
+
+.copy-notification {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    background-color: var(--color-accent-grey);
+    color: var(--color-text-primary);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.copy-notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Focus States for Accessibility */
+.email-action-btn:focus {
+    outline: 2px solid var(--color-accent-grey);
+    outline-offset: 2px;
+}
+
+.user-profile-card:focus-within {
+    outline: 2px solid var(--color-accent-grey);
+    outline-offset: 2px;
+}
+
+/* Loading State */
+.user-profile-card.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.user-profile-card.loading .user-profile-name,
+.user-profile-card.loading .user-profile-role,
+.user-profile-card.loading .user-profile-bio {
+    background: linear-gradient(
+            90deg,
+            var(--color-bg-tertiary) 25%,
+            var(--color-bg-quartiary) 50%,
+            var(--color-bg-tertiary) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    color: transparent;
+    border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .user-profile-card {
+        padding: var(--space-md);
+        min-height: 80px;
+    }
+
+    .user-profile-card-content {
+        gap: var(--space-md);
+    }
+
+    .user-profile-avatar,
+    .user-profile-avatar-placeholder {
+        width: 48px;
+        height: 48px;
+    }
+
+    .avatar-initial {
+        font-size: var(--font-size-md);
+    }
+
+    .user-profile-name {
+        font-size: var(--font-size-lg);
+    }
+
+    .user-profile-role {
+        font-size: var(--font-size-sm);
+    }
+
+    .user-profile-bio {
+        font-size: var(--font-size-xs);
+    }
+
+    .email-action-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .email-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .user-status-indicator {
+        width: 12px;
+        height: 12px;
+        border-width: 2px;
+    }
+}
+
+@media (max-width: 480px) {
+    .user-profile-card-content {
+        gap: var(--space-sm);
+    }
+
+    .user-profile-avatar,
+    .user-profile-avatar-placeholder {
+        width: 40px;
+        height: 40px;
+    }
+
+    .avatar-initial {
+        font-size: var(--font-size-sm);
+    }
+
+    .user-profile-name {
+        font-size: var(--font-size-md);
+    }
+
+    .user-profile-role {
+        font-size: var(--font-size-xs);
+    }
+
+    .user-profile-bio {
+        display: none; /* Hide bio on very small screens */
+    }
+
+    .email-action-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .email-icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+/* Animation for button press */
+@keyframes buttonPress {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.email-action-btn:active {
+    animation: buttonPress 0.15s ease-in-out;
+}
+
+/* Hover effect for the entire card */
+.user-profile-card:hover .user-profile-name {
+    color: var(--color-accent-grey);
+}
+
+/* Subtle animation for status indicator */
+.user-status-indicator.active {
+    animation: pulse 2s infinite;
+}
+.icon-button {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+}
+
+.trash-icon {
+    width: 20px;
+    height: 20px;
+    stroke: var(--color-text-primary);
+    transition: stroke 0.2s ease;
+}
+
+.icon-button:hover .trash-icon {
+    stroke: red;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(89, 86, 86, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 4px rgba(34, 197, 94, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+}

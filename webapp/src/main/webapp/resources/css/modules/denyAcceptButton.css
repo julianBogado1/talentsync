@@ -1,0 +1,172 @@
+.submit-button-accept,
+.submit-button-deny {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--color-border-secondary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-tertiary);
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-button-accept:hover {
+    background-color: #22c55e;
+    color: white;
+    border-color: #16a34a;
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+    transform: translateY(-2px);
+}
+
+.submit-button-accept:hover .action-icon {
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+}
+
+/* Deny Button Hover - Red Glow */
+.submit-button-deny:hover {
+    background-color: var(--color-error);
+    color: white;
+    border-color: #dc2626;
+    box-shadow: 0 0 20px rgba(255, 51, 51, 0.4);
+    transform: translateY(-2px);
+}
+
+.submit-button-deny:hover .action-icon {
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+}
+
+/* Active States */
+.submit-button-accept:active {
+    transform: translateY(0);
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
+    background-color: #16a34a;
+}
+
+.submit-button-deny:active {
+    transform: translateY(0);
+    box-shadow: 0 0 10px rgba(255, 51, 51, 0.6);
+    background-color: #dc2626;
+}
+
+/* Icon Styling */
+.action-icon {
+    width: 18px;
+    height: 18px;
+    transition: all var(--transition-speed-normal) var(--transition-ease);
+}
+
+/* Subtle pulse animation on hover */
+.submit-button-accept:hover,
+.submit-button-deny:hover {
+    animation: subtlePulse 2s infinite;
+}
+
+@keyframes subtlePulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(34, 197, 94, 0.6);
+    }
+}
+
+.submit-button-deny:hover {
+    animation: subtlePulseDeny 2s infinite;
+}
+
+@keyframes subtlePulseDeny {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 51, 51, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(255, 51, 51, 0.6);
+    }
+}
+
+/* Focus States for Accessibility */
+.submit-button-accept:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
+}
+
+.submit-button-deny:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 51, 51, 0.3);
+}
+
+/* Ripple effect on click */
+.submit-button-accept::after,
+.submit-button-deny::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+}
+
+.submit-button-accept:active::after {
+    width: 40px;
+    height: 40px;
+}
+
+.submit-button-deny:active::after {
+    width: 40px;
+    height: 40px;
+}
+
+/* Enhanced Action Container */
+.vacation-actions {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: center;
+    align-items: center;
+}
+
+.action-form {
+    display: inline-block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .submit-button-accept,
+    .submit-button-deny {
+        width: 32px;
+        height: 32px;
+    }
+
+    .action-icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .vacation-actions {
+        gap: var(--space-xs);
+    }
+}
+
+.submit-button-accept.loading,
+.submit-button-deny.loading {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.submit-button-accept.loading .action-icon,
+.submit-button-deny.loading .action-icon {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

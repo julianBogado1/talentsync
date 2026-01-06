@@ -1,0 +1,151 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --color-bg-primary: #080606;      /* Nearly black with slight warm undertone */
+    --color-bg-secondary: #0c0909;    /* Very dark with minimal warm undertone */
+    --color-bg-tertiary: #100d0d;     /* Slightly lighter but still very dark */
+    --color-bg-quartiary: rgba(255, 245, 245, 0.02); /* Barely visible warm highlight */
+    --color-bg-hover: #1a1616;        /* Dark with warm undertone for hover states */
+    --color-bg-active: rgba(255, 245, 245, 0.05);    /* Very subtle warm highlight */
+
+    /* Text colors - kept bright for contrast */
+    --color-text-primary: #f0e6e6;     /* Warm white */
+    --color-text-secondary: #c0b0b0;   /* Warm light grey */
+    --color-text-tertiary: rgba(255, 245, 245, 0.7); /* Warm white with opacity */
+    --color-text-muted: rgba(255, 245, 245, 0.5);    /* Warm white with more opacity */
+
+    /* Border colors - darker but still warm */
+    --color-border-primary: #2a2424;   /* Very dark warm grey */
+    --color-border-secondary: rgba(255, 245, 245, 0.1); /* Barely visible warm border */
+    --color-border-bright: rgba(255, 245, 245, 0.7);    /* Visible warm border */
+
+    /* Accent colors - keeping purples but darkening warm grey */
+    --color-accent-grey: #5a4a4a;      /* Darker warm grey */
+    --color-accent-blue: #3b82f6;      /* Keeping original blue */
+    --color-accent-dark-blue: #0058ec;      /* Keeping original blue */
+    --color-error: #ff3333;            /* Warmer red for errors */
+
+    --color-form: #050303;             /* Nearly black with warm undertone for forms */
+
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 9999px;
+
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 16px;
+    --box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.4);
+
+    --font-size-xxs: 0.5rem;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-mdp: 1.25rem;
+    --font-size-lg: 1.5rem;
+    --font-size-lgp:1.75rem;
+    --font-size-xl: 2rem;
+    --font-size-xxl: 2.5rem;
+    --font-size-xxxl: 3rem;
+    --font-size-title: 8rem;
+    --transition-speed-fast: 150ms;
+    --transition-speed-normal: 250ms;
+    --transition-speed-slow: 350ms;
+    --transition-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html, body {
+    font-family: "Inter", "Trebuchet MS", Arial, Helvetica, sans-serif;
+    height: 100%;
+    width: 100%;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+main{
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background-color:  var(--color-bg-primary);
+}
+
+a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+a:hover {
+    color: var(--color-text-primary);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: var(--font-size-xxl);
+    font-weight: 700;
+}
+
+h2 {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+}
+
+h3 {
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.error {
+     color: var(--color-error);
+     font-size: var(--font-size-md);
+     margin-top: 0.5em;
+ }
+
+@media (max-width: 1200px) {
+    body {
+        font-size: var(--font-size-md);
+    }
+
+    h1 {
+        font-size: var(--font-size-xl);
+    }
+
+    h2 {
+        font-size: var(--font-size-lgp);
+    }
+
+    h3 {
+        font-size:var(--font-size-mdp);
+    }
+}
